@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranit Kashyap — Gully Labs</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F2EDE4;
+    --black: #0D0D0D;
+    --rust: #C84B2F;
+    --warm-grey: #8A8279;
+    --mid: #3D3933;
+    --accent: #E8C547;
+    --faint: #E5DFD5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ── SLIDE 1: COVER ── */
+  #cover {
+    background: var(--black);
+    padding: 60px;
+    justify-content: space-between;
+  }
+
+  #cover .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+  }
+
+  #cover .name-block {
+    position: absolute;
+    bottom: 60px;
+    left: 60px;
+    right: 60px;
+  }
+
+  #cover .big-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 14vw, 180px);
+    line-height: 0.88;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+
+  #cover .big-name span {
+    color: var(--rust);
+  }
+
+  #cover .sub-line {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  #cover .sub-line p {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+  }
+
+  #cover .divider-h {
+    flex: 1;
+    height: 1px;
+    background: #2a2a2a;
+  }
+
+  #cover .role-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid var(--accent);
+    padding: 6px 14px;
+  }
+
+  /* decorative lines */
+  #cover .deco-lines {
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  #cover .deco-lines svg {
+    width: 100%; height: 100%;
+    opacity: 0.06;
+  }
+
+  /* ── SLIDE 2: INTRO / STORY ── */
+  #story {
+    background: var(--cream);
+    padding: 80px 60px;
+  }
+
+  #story .slide-num {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+
+  #story .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 20px;
+  }
+
+  #story h2 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(34px, 4.5vw, 54px);
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 32px;
+  }
+
+  #story p {
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--mid);
+    margin-bottom: 16px;
+  }
+
+  #story .pull-quote {
+    margin-top: 40px;
+    padding-left: 24px;
+    border-left: 3px solid var(--rust);
+  }
+
+  #story .pull-quote p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--black);
+  }
+
+  /* ── SLIDE 3: BUILT ── */
+  #built {
+    background: var(--black);
+    padding: 80px 60px;
+  }
+
+  #built .slide-num {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+
+  #built h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 100px);
+    color: var(--cream);
+    line-height: 0.9;
+    margin-bottom: 60px;
+  }
+
+  #built h2 em {
+    color: var(--rust);
+    font-style: normal;
+  }
+
+  .ventures-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .venture-card {
+    background: #161616;
+    padding: 36px 28px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .venture-card:hover {
+    background: #1d1d1d;
+  }
+
+  .venture-card .v-tag {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 12px;
+  }
+
+  .venture-card .v-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .venture-card p {
+    font-size: 12px;
+    line-height: 1.75;
+    color: #777;
+  }
+
+  .venture-card .v-win {
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SLIDE 4: HOW I HUSTLE (Hiveschool) ── */
+  #hustle {
+    background: var(--faint);
+    padding: 80px 60px;
+  }
+
+  #hustle .slide-num {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+
+  #hustle .two-col {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  #hustle h2 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(36px, 4.8vw, 58px);
+    line-height: 1.05;
+    color: var(--black);
+    margin-bottom: 32px;
+  }
+
+  #hustle p {
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--mid);
+    margin-bottom: 14px;
+  }
+
+  .stat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .stat-item {
+    border-top: 1px solid #D5CFC5;
+    padding-top: 20px;
+  }
+
+  .stat-item .s-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--rust);
+    line-height: 1;
+  }
+
+  .stat-item .s-label {
+    font-size: 11px;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SLIDE 5: WHO I AM ── */
+  #identity {
+    background: var(--black);
+    padding: 80px 60px;
+  }
+
+  #identity .slide-num {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+
+  .identity-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .id-block {
+    padding: 48px 40px;
+    position: relative;
+  }
+
+  .id-block.dark { background: #141414; }
+  .id-block.rust { background: var(--rust); }
+  .id-block.cream { background: var(--cream); }
+  .id-block.accent { background: var(--accent); }
+
+  .id-block .b-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .id-block.dark .b-label { color: #555; }
+  .id-block.rust .b-label { color: rgba(255,255,255,0.6); }
+  .id-block.cream .b-label { color: var(--warm-grey); }
+  .id-block.accent .b-label { color: rgba(0,0,0,0.5); }
+
+  .id-block .b-text {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.5vw, 28px);
+    line-height: 1.3;
+  }
+
+  .id-block.dark .b-text { color: var(--cream); }
+  .id-block.rust .b-text { color: #fff; }
+  .id-block.cream .b-text { color: var(--black); }
+  .id-block.accent .b-text { color: var(--black); }
+
+  .id-block .b-sub {
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .id-block.dark .b-sub { color: #666; }
+  .id-block.rust .b-sub { color: rgba(255,255,255,0.75); }
+  .id-block.cream .b-sub { color: var(--mid); }
+  .id-block.accent .b-sub { color: rgba(0,0,0,0.65); }
+
+  /* ── SLIDE 6: WHY GULLY LABS ── */
+  #why {
+    background: var(--cream);
+    padding: 80px 60px;
+  }
+
+  #why .slide-num {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--warm-grey);
+    text-transform: uppercase;
+    margin-bottom: 50px;
+  }
+
+  #why h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 110px);
+    line-height: 0.88;
+    color: var(--black);
+    margin-bottom: 60px;
+  }
+
+  #why h2 span { color: var(--rust); }
+
+  .why-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid #D5CFC5;
+  }
+
+  .why-item {
+    padding: 36px 0;
+    border-bottom: 1px solid #D5CFC5;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .why-item:nth-child(odd) {
+    padding-right: 60px;
+    border-right: 1px solid #D5CFC5;
+  }
+
+  .why-item:nth-child(even) {
+    padding-left: 60px;
+  }
+
+  .why-item .w-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--rust);
+    line-height: 1;
+  }
+
+  .why-item .w-title {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+
+  .why-item .w-body {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--mid);
+  }
+
+  /* ── SLIDE 7: CLOSING ── */
+  #close {
+    background: var(--rust);
+    padding: 80px 60px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  #close .close-tag {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 40px;
+  }
+
+  #close h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 10vw, 140px);
+    color: #fff;
+    line-height: 0.9;
+    margin-bottom: 40px;
+  }
+
+  #close p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: rgba(255,255,255,0.8);
+    max-width: 540px;
+    line-height: 1.6;
+    margin: 0 auto 48px;
+  }
+
+  #close .contact {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  #close .contact a {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 4px;
+  }
+
+  #close .contact a:hover {
+    color: #fff;
+    border-bottom-color: #fff;
+  }
+
+  /* nav dots */
+  .nav-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .nav-dot.active {
+    background: var(--rust);
+    transform: scale(1.4);
+  }
+
+  /* on dark sections */
+  .dots-light .nav-dot { background: rgba(255,255,255,0.2); }
+  .dots-light .nav-dot.active { background: var(--accent); }
+
+  /* entry animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 60px 28px !important; }
+    .ventures-grid { grid-template-columns: 1fr; }
+    #story .two-col, #hustle .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .identity-layout { grid-template-columns: 1fr; }
+    .why-list { grid-template-columns: 1fr; }
+    .why-item:nth-child(odd) { padding-right: 0; border-right: none; }
+    .why-item:nth-child(even) { padding-left: 0; }
+    #cover .big-name { font-size: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav dots -->
+<div class="nav-dots" id="navDots">
+  <div class="nav-dot active" onclick="scrollTo(0)"></div>
+  <div class="nav-dot" onclick="scrollTo(1)"></div>
+  <div class="nav-dot" onclick="scrollTo(2)"></div>
+  <div class="nav-dot" onclick="scrollTo(3)"></div>
+  <div class="nav-dot" onclick="scrollTo(4)"></div>
+  <div class="nav-dot" onclick="scrollTo(5)"></div>
+  <div class="nav-dot" onclick="scrollTo(6)"></div>
+</div>
+
+<!-- SLIDE 1: COVER -->
+<section id="cover">
+  <div class="deco-lines">
+    <svg viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="0" x2="400" y2="800" stroke="white" stroke-width="1"/>
+      <line x1="80" y1="0" x2="480" y2="800" stroke="white" stroke-width="1"/>
+      <line x1="160" y1="0" x2="560" y2="800" stroke="white" stroke-width="1"/>
+      <line x1="0" y1="200" x2="400" y2="0" stroke="white" stroke-width="0.5"/>
+      <line x1="0" y1="400" x2="400" y2="100" stroke="white" stroke-width="0.5"/>
+      <line x1="0" y1="600" x2="400" y2="300" stroke="white" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <div>
+    <p class="tag">Application — Intern</p>
+  </div>
+
+  <div class="name-block">
+    <div class="big-name fade-up">
+      PRANIT<br><span>KASHYAP</span>
+    </div>
+    <div class="sub-line fade-up" style="transition-delay:0.15s">
+      <p>Gully Labs · Culture-First</p>
+      <div class="divider-h"></div>
+      <div class="role-tag">I carry it like it's already won</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2: STORY -->
+<section id="story">
+  <p class="slide-num">01 / 07 &nbsp;·&nbsp; Origin</p>
+  <div class="two-col">
+    <div class="fade-up">
+      <p class="section-label">Where I come from</p>
+      <h2>Real life didn't begin the day I was born.</h2>
+      <p>It began the day I stepped into college and realised no one around me was chasing what I was chasing.</p>
+      <p>First month hit hard. Then I met Manan, jumped into Fooddle — strategy, content, operations, anything that needed doing. Got backlash, had to stop. Something inside me ignited anyway.</p>
+      <p>Then DBuck. Then Blumi — incubated at IIM Bangalore, raised ₹8 lakhs, youngest in the cohort. I still remember thinking: <em>for once, I don't feel out of place.</em></p>
+      <div class="pull-quote">
+        <p>"I'm not the boy who always wins. I'm the boy who keeps building — through failures, through everything."</p>
+      </div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.2s">
+      <p class="section-label">The honest part</p>
+      <p style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20px; line-height: 1.5; color: var(--black); margin-bottom: 24px;">I failed C programming in my first semester.</p>
+      <p>As someone who works hard at everything — it crushed me. I thought about quitting all of it. But the truth is: what I'm learning about life, business, and the market doesn't come from textbooks.</p>
+      <p>It comes from failing. Starting again. Sitting in lectures where calculus sounds foreign while all you can think of is building something more.</p>
+      <p>The world says upskill, build, network, do more than academics — then tells you your marksheet is the only thing that counts. I still haven't figured out how to win both games simultaneously.</p>
+      <p>But I know which one I'm willing to bet on.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: BUILT -->
+<section id="built">
+  <p class="slide-num" style="color:#444;">02 / 07 &nbsp;·&nbsp; What I've Built</p>
+  <h2 class="fade-up">THINGS I<br><em>ACTUALLY</em><br>SHIPPED</h2>
+  <div class="ventures-grid">
+    <div class="venture-card fade-up">
+      <p class="v-tag">2024 — present</p>
+      <p class="v-name">BLUMI</p>
+      <p>Thrifting platform streamlining resale in India. Founding team member — led idea validation, pitch deck, investor communications, MVP strategy.</p>
+      <p class="v-win">↳ NSRCEL IIM Bangalore incubated · ₹8L raised</p>
+    </div>
+    <div class="venture-card fade-up" style="transition-delay:0.1s">
+      <p class="v-tag">2024 — present</p>
+      <p class="v-name">DBUCK</p>
+      <p>AI-driven NAAC accreditation platform for Indian colleges. COO — owned onboarding, operations, insight delivery, scaling partnerships across institutions.</p>
+      <p class="v-win">↳ ₹74K fellowship · Prototype launched</p>
+    </div>
+    <div class="venture-card fade-up" style="transition-delay:0.2s">
+      <p class="v-tag">2024</p>
+      <p class="v-name">FOODDLE</p>
+      <p>Campus food ordering + vendor management SaaS. Operations & Media Head — vendor onboarding, logistics, delivery performance, brand content.</p>
+      <p class="v-win">↳ Platform built, campus-tested</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: HIVESCHOOL HUSTLE -->
+<section id="hustle">
+  <p class="slide-num">03 / 07 &nbsp;·&nbsp; Proof of Work</p>
+  <div class="two-col">
+    <div class="fade-up">
+      <p class="section-label">At Hiveschool · Jan 2026 – Present</p>
+      <h2>How I lock clients when there's no playbook.</h2>
+      <p>Partnerships at Hiveschool isn't a conventional role. It sits at the intersection of content, outreach, and credibility-building — and there's no manual for it.</p>
+      <p>I reach out cold. I build collabs with people who've never heard of us. I manage the LinkedIn presence — not just to grow numbers, but to grow trust. Every external conversation, I carry the brand like it's already won.</p>
+      <p>Because if I don't, why would anyone else?</p>
+      <p>The same instinct — identify the gap, build a short roadmap, ship it — is how I've operated across every startup I've touched.</p>
+    </div>
+    <div class="stat-stack fade-up" style="transition-delay:0.2s">
+      <div class="stat-item">
+        <p class="s-num">3</p>
+        <p class="s-label">Early-stage startups built from zero</p>
+      </div>
+      <div class="stat-item">
+        <p class="s-num">50+</p>
+        <p class="s-label">MUN conferences · negotiation under pressure</p>
+      </div>
+      <div class="stat-item">
+        <p class="s-num">Top 12</p>
+        <p class="s-label">of 3,620 — MarQing Minds Case Competition</p>
+      </div>
+      <div class="stat-item">
+        <p class="s-num">22nd</p>
+        <p class="s-label">of 2,500 traders, Crowwd Cup 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: WHO I AM -->
+<section id="identity">
+  <p class="slide-num" style="color:#444; padding: 0 60px; margin-bottom: 40px;">04 / 07 &nbsp;·&nbsp; What I'm made of</p>
+  <div class="identity-layout">
+    <div class="id-block dark fade-up">
+      <p class="b-label">Speed</p>
+      <p class="b-text">"Context shifts don't rattle me."</p>
+      <p class="b-sub">Internal data to external messaging to production logistics in the same week? That's a Tuesday. I've shipped across operations, content, and strategy simultaneously since I was 18.</p>
+    </div>
+    <div class="id-block rust fade-up" style="transition-delay:0.1s">
+      <p class="b-label">Ownership</p>
+      <p class="b-text">"I don't wait for systems. I build them."</p>
+      <p class="b-sub">Undefined roles. Zero playbooks. Three startups. I've always been the one to spot what's broken, map a 3-5 day fix, and see it through alone if needed.</p>
+    </div>
+    <div class="id-block cream fade-up" style="transition-delay:0.2s">
+      <p class="b-label">Taste</p>
+      <p class="b-text">"Culturally alive — not as a hobby, as a reflex."</p>
+      <p class="b-sub">Photography. Underrated music. The language of streets. I grew up watching what moves people before I ever read a marketing book. That's the lens I bring.</p>
+    </div>
+    <div class="id-block accent fade-up" style="transition-delay:0.3s">
+      <p class="b-label">Can I sell?</p>
+      <p class="b-text">"Not present. Sell."</p>
+      <p class="b-sub">Pitch decks to IIM incubators. Cold outreach to industry partners. Investor calls at 19. I know how to walk into a room of skeptics and make the wildest outcome feel possible — because here it actually is.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: WHY GULLY LABS -->
+<section id="why">
+  <p class="slide-num">05 / 07 &nbsp;·&nbsp; Why This</p>
+  <h2 class="fade-up">WHY<br><span>GULLY</span><br>LABS</h2>
+  <div class="why-list">
+    <div class="why-item fade-up">
+      <p class="w-num">01</p>
+      <div>
+        <p class="w-title">Culture isn't a strategy here</p>
+        <p class="w-body">Most brands treat culture as a marketing layer. Gully Labs builds from it. That's the only kind of work I find worth doing — where the thing and the story are the same thing.</p>
+      </div>
+    </div>
+    <div class="why-item fade-up" style="transition-delay:0.1s">
+      <p class="w-num">02</p>
+      <div>
+        <p class="w-title">Scrappy is my native language</p>
+        <p class="w-body">Three zero-to-one startups before I turned 20. No complaining. No waiting for permission. That's not a trait I developed — it's just how I operate.</p>
+      </div>
+    </div>
+    <div class="why-item fade-up" style="transition-delay:0.15s">
+      <p class="w-num">03</p>
+      <div>
+        <p class="w-title">I understand the customer</p>
+        <p class="w-body">I'm 19. I live inside the culture Gully Labs is selling to — the music, the aesthetics, the identity. I don't study it. I'm in it.</p>
+      </div>
+    </div>
+    <div class="why-item fade-up" style="transition-delay:0.2s">
+      <p class="w-num">04</p>
+      <div>
+        <p class="w-title">The wildest outcome feels possible</p>
+        <p class="w-body">"One of the most talked-about brands from India in 5 years" — I don't hear that as ambition. I hear it as a plan. I want to be in the room where that gets built.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: CLOSE -->
+<section id="close">
+  <p class="close-tag fade-up">07 / 07 · Let's Talk</p>
+  <h2 class="fade-up" style="transition-delay:0.1s">I'M NOT<br>DONE<br>BUILDING</h2>
+  <p class="fade-up" style="transition-delay:0.2s">I'm a 19-year-old who's already built, shipped, failed, and started again — more times than most people twice my age. Give me the scope. I'll show you what day 0 looks like every single day.</p>
+  <div class="contact fade-up" style="transition-delay:0.3s">
+    <a href="mailto:pranitkashyap46@gmail.com">pranitkashyap46@gmail.com</a>
+    <a href="https://linkedin.com/in/pranitkashyap" target="_blank">linkedin.com/in/pranitkashyap</a>
+    <a href="tel:+918810599854">+91 88105 99854</a>
+  </div>
+</section>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.nav-dot');
+  const navDots = document.getElementById('navDots');
+
+  // Section IDs that are dark (for dot color)
+  const darkSections = ['cover', 'built', 'identity', 'close'];
+
+  function scrollTo(index) {
+    sections[index].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Intersection observer for nav dots + fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(sections).indexOf(entry.target);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+
+        const isDark = darkSections.includes(entry.target.id);
+        navDots.classList.toggle('dots-light', isDark);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Fade up observer
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+</script>
+</body>
+</html>
